@@ -103,19 +103,5 @@ def show_menu():
 
 
 if __name__ == "__main__":
-    options = {
-        "1": "Contacts",
-        "2": "Internet",
-        "3": "Tasks",
-        "4": "Power off",
-    }
-
-    show_welcome()
-
-    while True:
-        choice = show_menu()
-        if choice in options:
-            print("You chose: " + choice + ". " + options[choice])
-            break
-        print(PINK + "Oops! That's not an option. Please pick 1, 2, 3 or 4." + RESET)
-        input(YELLOW + "Press Enter to try again..." + RESET)
+    from main import main
+    main()
