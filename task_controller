@@ -1,3 +1,9 @@
-from ux import ux as menu
-from contacts import contacts
+from menu import menu as menu
+from contacts import contacts_menu
+
+
+menu()
+choice = dict{}  #UX
+contacts_menu(choice)  #persistance Layer
+search(choice)  #Internet Search/External API if applicable
 
