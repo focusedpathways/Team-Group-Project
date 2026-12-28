@@ -5,7 +5,7 @@ ENV PYTHONUNBUFFERED=1 \
     SEARCH_HISTORY_FILE=/data/search_history.json
 
 WORKDIR /app
-COPY main.py menu.py contacts.py internet_search.py ./
+COPY main.py menu.py contacts.py internet_search.py todo_list.py ./
 COPY tests ./tests
 
 # History is saved here; mount a volume to keep it between runs.

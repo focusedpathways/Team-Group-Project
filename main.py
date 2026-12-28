@@ -2,7 +2,7 @@ from menu import show_welcome, show_menu
 from contacts import contacts_menu
 from internet_search import search_menu, load_history
 from internet_search import load_history as load_history
-
+from todo_list import todo_list
 
 def main():
     show_welcome()
@@ -13,7 +13,7 @@ def main():
         elif choice == "2":
             search_menu()
         elif choice == "3":
-            input("Tasks is coming soon. Press Enter...")
+            todo_list()
         elif choice == "4":
             print("Goodbye!")
             break
