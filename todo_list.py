@@ -1,10 +1,8 @@
 import csv
 from pathlib import Path
 
-from internet_search import pause
-from menu import (
-    BOLD, CYAN, GREEN, PINK, RESET, WIDTH, YELLOW, clear_screen, phone_line
-)
+from internet_search import choose_item, draw_screen, pause
+from menu import BOLD, CYAN, GREEN, PINK, RESET, YELLOW
 
 CSV_FILE = Path(__file__).with_name("todo_list.csv")
 
@@ -62,18 +60,7 @@ def choose_todo(action):
     read_todos()
     if not todos:
         return None
-
-    try:
-        choice = int(input(YELLOW + f"Enter todo number to {action}: " + RESET))
-    except ValueError:
-        print(PINK + "Please enter a valid number." + RESET)
-        return None
-
-    if 1 <= choice <= len(todos):
-        return todos[choice - 1]
-
-    print(PINK + "Invalid todo number." + RESET)
-    return None
+    return choose_item(todos, "todo", action)
 
 
 def update_todo():
@@ -102,34 +89,12 @@ def delete_todo():
     print(GREEN + "To-Do deleted successfully!" + RESET)
 
 
-def show_todo_menu():
-    """Draw the to-do screen in the phone frame and return the user's choice."""
-    clear_screen()
-    top = CYAN + "╭" + "─" * WIDTH + "╮" + RESET
-    divider = CYAN + "├" + "─" * WIDTH + "┤" + RESET
-    bottom = CYAN + "╰" + "─" * WIDTH + "╯" + RESET
-
-    print()
-    print(top)
-    print(phone_line("TO-DO LIST".center(WIDTH), PINK + BOLD))
-    print(divider)
-    print(phone_line(""))
-    print(phone_line("  1. Create To-Do", CYAN))
-    print(phone_line("  2. View To-Dos", PINK))
-    print(phone_line("  3. Update To-Do", YELLOW))
-    print(phone_line("  4. Delete To-Do", GREEN))
-    print(phone_line("  5. Back", CYAN))
-    print(phone_line(""))
-    print(bottom)
-    print()
-    return input(YELLOW + "Choose an option (1-5): " + RESET).strip()
-
-
 def todo_list():
     load_todos()
+    options = ["Create To-Do", "View To-Dos", "Update To-Do", "Delete To-Do", "Back"]
 
     while True:
-        choice = show_todo_menu()
+        choice = draw_screen("TO-DO LIST", options)
 
         if choice == "1":
             create_todo()

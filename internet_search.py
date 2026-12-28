@@ -7,6 +7,10 @@ import webbrowser
 from datetime import datetime
 from urllib.parse import quote_plus, urlparse
 
+from menu import (
+    BOLD, CYAN, GREEN, PINK, RESET, WIDTH, YELLOW, clear_screen, phone_line
+)
+
 # History lives next to this file unless SEARCH_HISTORY_FILE is set (used by Docker).
 HISTORY_FILE = os.environ.get(
     "SEARCH_HISTORY_FILE",
@@ -14,24 +18,41 @@ HISTORY_FILE = os.environ.get(
 )
 SEARCH_URL = "https://www.google.com/search?q="
 
-# Same neon colors and phone width as menu.py (kept here so this file stands alone
-# and does not import menu.py, which imports this file).
-CYAN = "\033[96m"
-PINK = "\033[95m"
-YELLOW = "\033[93m"
-GREEN = "\033[92m"
-BOLD = "\033[1m"
-RESET = "\033[0m"
-WIDTH = 30
+
+# ---------- shared screen helpers (also used by todo_list.py) ----------
+
+def draw_screen(title, options):
+    """Draw a numbered menu in the phone frame and return the user's choice."""
+    clear_screen()
+    border = "─" * WIDTH
+    colors = [CYAN, PINK, YELLOW, GREEN]
+
+    print()
+    print(CYAN + "╭" + border + "╮" + RESET)
+    print(phone_line(title.center(WIDTH), PINK + BOLD))
+    print(CYAN + "├" + border + "┤" + RESET)
+    print(phone_line(""))
+    for index, option in enumerate(options):
+        print(phone_line(f"  {index + 1}. {option}", colors[index % len(colors)]))
+    print(phone_line(""))
+    print(CYAN + "╰" + border + "╯" + RESET)
+    print()
+    return input(YELLOW + f"Choose an option (1-{len(options)}): " + RESET).strip()
 
 
-def clear_screen():
-    os.system("cls" if os.name == "nt" else "clear")
+def choose_item(items, name, action):
+    """Ask for an item's number and return that item, or None if invalid."""
+    try:
+        choice = int(input(YELLOW + f"\nEnter {name} number to {action}: " + RESET))
+    except ValueError:
+        print(PINK + "Please enter a valid number." + RESET)
+        return None
 
+    if 1 <= choice <= len(items):
+        return items[choice - 1]
 
-def phone_line(text, color=""):
-    padded = text.ljust(WIDTH)[:WIDTH]
-    return CYAN + "│" + RESET + color + padded + RESET + CYAN + "│" + RESET
+    print(PINK + f"Invalid {name} number." + RESET)
+    return None
 
 
 def pause():
@@ -128,20 +149,14 @@ def view_history():
 
 
 def rerun_search():
+    view_history()
     history = load_history()
     if not history:
-        print(PINK + "No search history." + RESET)
         return
 
-    view_history()
-    try:
-        choice = int(input(YELLOW + "\nEnter search number to run again: " + RESET))
-        if 1 <= choice <= len(history):
-            search(history[choice - 1]["query"])
-        else:
-            print(PINK + "Invalid search number." + RESET)
-    except ValueError:
-        print(PINK + "Please enter a valid number." + RESET)
+    entry = choose_item(history, "search", "run again")
+    if entry is not None:
+        search(entry["query"])
 
 
 def clear_history():
@@ -156,50 +171,26 @@ def clear_history():
         print(YELLOW + "History not cleared." + RESET)
 
 
-def show_search_menu():
-    """Draw the Internet screen in the phone frame and return the user's choice."""
-    clear_screen()
-    top = CYAN + "╭" + "─" * WIDTH + "╮" + RESET
-    divider = CYAN + "├" + "─" * WIDTH + "┤" + RESET
-    bottom = CYAN + "╰" + "─" * WIDTH + "╯" + RESET
-
-    print()
-    print(top)
-    print(phone_line("INTERNET".center(WIDTH), PINK + BOLD))
-    print(divider)
-    print(phone_line(""))
-    print(phone_line("  1. New Search", CYAN))
-    print(phone_line("  2. View History", PINK))
-    print(phone_line("  3. Re-run a Search", YELLOW))
-    print(phone_line("  4. Clear History", GREEN))
-    print(phone_line("  5. Back", CYAN))
-    print(phone_line(""))
-    print(bottom)
-    print()
-    return input(YELLOW + "Choose an option (1-5): " + RESET).strip()
-
-
 def search_menu():
+    options = ["New Search", "View History", "Re-run a Search", "Clear History", "Back"]
+
     while True:
-        choice = show_search_menu()
+        choice = draw_screen("INTERNET", options)
 
         if choice == "1":
             search(input(YELLOW + "Enter a search or website: " + RESET))
-            pause()
         elif choice == "2":
             view_history()
-            pause()
         elif choice == "3":
             rerun_search()
-            pause()
         elif choice == "4":
             clear_history()
-            pause()
         elif choice == "5":
             break
         else:
             print(PINK + "Oops! That's not an option. Please pick 1-5." + RESET)
-            pause()
+
+        pause()
 
 
 if __name__ == "__main__":
