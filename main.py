@@ -1,6 +1,7 @@
 from menu import show_welcome, show_menu
 from contacts import contacts_menu
-from internet_search import search_menu
+from internet_search import search_menu, load_history
+from internet_search import load_history as load_history
 
 
 def main():
