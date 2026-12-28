@@ -17,6 +17,55 @@
 3. Navigate to "Settings" > "Manage access" > "Invite a collaborator."
 4. Add team members by username or email.
 
+## Run the App
+
+Run these commands from the project folder.
+
+### With Docker
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and open.
+
+```bash
+docker compose run --rm --build phone
+```
+
+- Use `run`, not `docker compose up`, because the phone needs you to type into it.
+- Contacts, to-dos, and search history are kept between runs.
+- Internet searches print a link for you to open, because the container has no browser.
+- The clock shows UTC. To use your own time zone, put it in front of the command:
+
+    ```bash
+    TZ=America/Denver docker compose run --rm --build phone
+    ```
+
+To erase everything saved in Docker:
+
+```bash
+docker compose down -v
+```
+
+### Without Docker
+
+You need Python 3 and nothing else. Searches open in your browser.
+
+```bash
+python3 main.py
+```
+
+Data saved this way is separate from the data saved in Docker.
+
+### Run the Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Or in Docker:
+
+```bash
+docker compose run --rm --build phone python -m unittest discover -s tests -v
+```
+
 ## Feature Implementation
 
 ### Team 1 - Create Terminal Phone Menu Interface
