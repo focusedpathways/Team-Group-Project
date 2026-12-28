@@ -4,7 +4,7 @@ from contacts import contacts_menu
 
 def main():
     show_welcome()
-    while True
+    while True:
         choice = show_menu()
         if choice == "1":
             contacts_menu()
