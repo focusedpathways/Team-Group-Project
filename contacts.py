@@ -1,4 +1,26 @@
-contacts= []
+import csv
+from pathlib import Path
+
+CSV_FILE = Path(__file__).with_name("contacts.csv")
+
+contacts = []
+
+def load_contacts():
+    if CSV_FILE.exists():
+        with open(CSV_FILE, "r", newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+            contacts.clear()
+            contacts.extend(reader)
+
+def save_contacts():
+    with open(CSV_FILE, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=["name", "phone", "email"]
+        )
+        writer.writeheader()
+        writer.writerows(contacts)
+
 
 def create_contact():
     name = input("Enter contact name: ")
@@ -12,6 +34,7 @@ def create_contact():
     }
 
     contacts.append(contact)
+    save_contacts()
 
     print("Contact created successfully!")
 
@@ -43,6 +66,7 @@ def update_contact():
             contact["name"] = input("Enter new name: ")
             contact["phone"] = input("Enter new phone number: ")
             contact["email"] = input("Enter new email address: ")
+            save_contacts()
 
             print("Contact updated successfully!")
         else:
@@ -63,6 +87,7 @@ def delete_contact():
 
         if 1 <= choice <= len(contacts):
             contacts.pop(choice - 1)
+            save_contacts()
             print("Contact deleted successfully!")
         else:
             print("Invalid contact number.")
@@ -71,6 +96,8 @@ def delete_contact():
         print("Please enter a valid number.")
 
 def contacts_menu():
+    load_contacts()
+
     while True:
         print("\n===== CONTACTS MENU =====")
         print("1. Create Contact")
