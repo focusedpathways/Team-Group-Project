@@ -8,6 +8,8 @@ Uses only Python's standard library.
 import os
 from datetime import datetime
 
+from internet_search import search_menu
+
 # --- Colors -------------------------------------------------------------
 # These are ANSI escape codes. Printing one changes the text color
 # in the terminal until RESET is printed.
@@ -114,8 +116,15 @@ if __name__ == "__main__":
 
     while True:
         choice = show_menu()
-        if choice in options:
-            print("You chose: " + choice + ". " + options[choice])
+        if choice == "2":
+            search_menu()
+        elif choice == "4":
+            print(GREEN + "Powering off. Goodbye!" + RESET)
             break
-        print(PINK + "Oops! That's not an option. Please pick 1, 2, 3 or 4." + RESET)
-        input(YELLOW + "Press Enter to try again..." + RESET)
+        elif choice in options:
+            # Contacts and Tasks are being built by other teams.
+            print("You chose: " + choice + ". " + options[choice])
+            input(YELLOW + "Press Enter to go back..." + RESET)
+        else:
+            print(PINK + "Oops! That's not an option. Please pick 1, 2, 3 or 4." + RESET)
+            input(YELLOW + "Press Enter to try again..." + RESET)
