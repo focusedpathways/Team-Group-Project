@@ -1,5 +1,7 @@
 .git
 __pycache__/
 *.pyc
+contacts.csv
+todo_list.csv
 search_history.json
 .devcontainer

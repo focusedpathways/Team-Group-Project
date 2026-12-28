@@ -1,0 +1,19 @@
+# Start the phone:   docker compose run --rm --build phone
+# Run the tests:     docker compose run --rm --build phone python -m unittest discover -s tests -v
+# Erase saved data:  docker compose down -v
+name: team-phone
+
+services:
+  phone:
+    build: .
+    image: team-phone
+    stdin_open: true
+    tty: true
+    environment:
+      # The phone's clock uses UTC unless TZ is set, e.g. TZ=America/Chicago
+      TZ: ${TZ:-UTC}
+    volumes:
+      - phone_data:/data
+
+volumes:
+  phone_data:
